@@ -61,12 +61,12 @@
             <mxGeometry x="40" y="104" width="160" height="20" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject id="n0" label="&lt;b&gt;Command line&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;__main__.py:22&lt;/span&gt;" tooltip="Reads the run, render or eval command and its options.">
+        <UserObject id="n0" label="&lt;b&gt;Command line&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;__main__.py:21&lt;/span&gt;" tooltip="Reads the run, render or eval command and its options.">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
             <mxGeometry x="40" y="140" width="200" height="70" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject id="n1" label="&lt;b&gt;Run command&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;__main__.py:54&lt;/span&gt;" tooltip="Sets up the tools and the model, runs the loop and writes every output file.">
+        <UserObject id="n1" label="&lt;b&gt;Run command&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;__main__.py:88&lt;/span&gt;" tooltip="Sets up the tools and the model, runs the loop and writes every output file.">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
             <mxGeometry x="330" y="140" width="200" height="70" as="geometry" />
           </mxCell>
@@ -200,22 +200,22 @@
             <mxGeometry x="40" y="140" width="200" height="70" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject id="n1" label="&lt;b&gt;Check diagram&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;verify.py:22&lt;/span&gt;" tooltip="Keeps the parts that pass and writes one error message per dropped part.">
+        <UserObject id="n1" label="&lt;b&gt;Check diagram&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;verify.py:40&lt;/span&gt;" tooltip="Keeps the parts that pass and writes one error message per dropped part.">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
             <mxGeometry x="330" y="140" width="200" height="70" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject id="n2" label="&lt;b&gt;Check one box&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;verify.py:103&lt;/span&gt;" tooltip="Checks the box's fields, then checks its code reference.">
+        <UserObject id="n2" label="&lt;b&gt;Check one box&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;verify.py:121&lt;/span&gt;" tooltip="Checks the box's fields, then checks its code reference.">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
             <mxGeometry x="620" y="140" width="200" height="70" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject id="n3" label="&lt;b&gt;Match code line&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;verify.py:49&lt;/span&gt;" tooltip="Confirms the cited text is within 3 lines of the cited line and moves the line to the exact match.">
+        <UserObject id="n3" label="&lt;b&gt;Match code line&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;verify.py:67&lt;/span&gt;" tooltip="Confirms the cited text is within 3 lines of the cited line and moves the line to the exact match.">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
             <mxGeometry x="910" y="140" width="200" height="70" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject id="n4" label="&lt;b&gt;Check arrows&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;verify.py:144&lt;/span&gt;" tooltip="Keeps only arrows whose two ends both passed.">
+        <UserObject id="n4" label="&lt;b&gt;Check arrows&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;verify.py:165&lt;/span&gt;" tooltip="Keeps only arrows whose two ends both passed.">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
             <mxGeometry x="620" y="250" width="200" height="70" as="geometry" />
           </mxCell>
@@ -254,7 +254,7 @@
             <mxGeometry x="40" y="104" width="160" height="20" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject id="n0" label="&lt;b&gt;Write views&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;__main__.py:133&lt;/span&gt;" tooltip="Writes diagram.drawio and walkthrough.md for a checked diagram.">
+        <UserObject id="n0" label="&lt;b&gt;Write views&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;__main__.py:156&lt;/span&gt;" tooltip="Writes diagram.drawio and walkthrough.md for a checked diagram.">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
             <mxGeometry x="40" y="140" width="200" height="70" as="geometry" />
           </mxCell>
@@ -279,7 +279,7 @@
             <mxGeometry x="330" y="360" width="200" height="70" as="geometry" />
           </mxCell>
         </UserObject>
-        <UserObject id="n5" label="&lt;b&gt;Output files&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;__main__.py:133&lt;/span&gt;" tooltip="diagram.drawio and walkthrough.md in the output folder.">
+        <UserObject id="n5" label="&lt;b&gt;Output files&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;__main__.py:156&lt;/span&gt;" tooltip="diagram.drawio and walkthrough.md in the output folder.">
           <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
             <mxGeometry x="620" y="250" width="200" height="70" as="geometry" />
           </mxCell>
