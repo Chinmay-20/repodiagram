@@ -1,0 +1,311 @@
+<mxfile host="repodiagram" type="device">
+  <diagram id="overview" name="Overview">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" math="0" shadow="0" pageWidth="1390" pageHeight="600">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="repodiagram: how a run works" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="900" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="summary" value="repodiagram turns a repository into a draw.io diagram and a walkthrough. A model explores the code with read-only tools, our code checks every box against the files, and only checked boxes are drawn." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="62" width="900" height="64" as="geometry" />
+        </mxCell>
+        <UserObject id="s1" label="&lt;b&gt;1. Start a run&lt;/b&gt;&lt;br&gt;&lt;br&gt;The command line opens the repository with read-only tools, connects to the Bedrock model and starts the agent loop." link="data:page/id,stage-1">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+            <mxGeometry x="40" y="140" width="260" height="150" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="s2" label="&lt;b&gt;2. Explore the code&lt;/b&gt;&lt;br&gt;&lt;br&gt;Each turn, the model asks for tool calls. The loop runs them and sends the results back, within fixed limits on turns and output size." link="data:page/id,stage-2">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+            <mxGeometry x="390" y="140" width="260" height="150" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="a2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject id="s3" label="&lt;b&gt;3. Check the diagram&lt;/b&gt;&lt;br&gt;&lt;br&gt;When the model submits a diagram, every box is checked against its file and line. Failures go back to the model, for up to 3 attempts." link="data:page/id,stage-3">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+            <mxGeometry x="740" y="140" width="260" height="150" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="a3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <UserObject id="s4" label="&lt;b&gt;4. Write the outputs&lt;/b&gt;&lt;br&gt;&lt;br&gt;Our code turns the checked diagram into a draw.io file and a Markdown walkthrough. The model never writes XML or links." link="data:page/id,stage-4">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=12;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+            <mxGeometry x="1090" y="140" width="260" height="150" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="a4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="hint" value="Click a stage to open its page. On a stage page, each box links to the code it describes." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="900" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="stage-1" name="1. Start a run">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" math="0" shadow="0" pageWidth="980" pageHeight="600">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="1. Start a run" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="900" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="summary" value="The command line opens the repository with read-only tools, connects to the Bedrock model and starts the agent loop." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="58" width="900" height="44" as="geometry" />
+        </mxCell>
+        <UserObject id="back" label="Back to overview" link="data:page/id,overview">
+          <mxCell style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fontColor=#6c8ebf;" vertex="1" parent="1">
+            <mxGeometry x="40" y="104" width="160" height="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n0" label="&lt;b&gt;Command line&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;__main__.py:22&lt;/span&gt;" tooltip="Reads the run, render or eval command and its options.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="40" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n1" label="&lt;b&gt;Run command&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;__main__.py:54&lt;/span&gt;" tooltip="Sets up the tools and the model, runs the loop and writes every output file.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="330" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n2" label="&lt;b&gt;Repository tools&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;tools.py:62&lt;/span&gt;" tooltip="Gives read-only access to files inside the repository root only.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="620" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n3" label="&lt;b&gt;Bedrock model&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;model.py:13&lt;/span&gt;" tooltip="Sends the conversation to Amazon Bedrock through the Converse API.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="620" y="250" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n4" label="&lt;b&gt;Agent loop&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;agent.py:105&lt;/span&gt;" tooltip="Keeps asking the model for its next step until a diagram passes the checks.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="620" y="360" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="e0" value="calls" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n0" target="n1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="opens repo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="creates client" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n1" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="starts" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n1" target="n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;span style=&quot;color:#82b366;&quot;&gt;&amp;#9632;&lt;/span&gt; Entry point &amp;nbsp; &lt;span style=&quot;color:#6c8ebf;&quot;&gt;&amp;#9632;&lt;/span&gt; Logic &amp;nbsp; &lt;span style=&quot;color:#b85450;&quot;&gt;&amp;#9632;&lt;/span&gt; Outside system" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="900" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="stage-2" name="2. Explore the code">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" math="0" shadow="0" pageWidth="1440" pageHeight="600">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="2. Explore the code" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="900" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="summary" value="Each turn, the model asks for tool calls. The loop runs them and sends the results back, within fixed limits on turns and output size." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="58" width="900" height="44" as="geometry" />
+        </mxCell>
+        <UserObject id="back" label="Back to overview" link="data:page/id,overview">
+          <mxCell style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fontColor=#6c8ebf;" vertex="1" parent="1">
+            <mxGeometry x="40" y="104" width="160" height="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n0" label="&lt;b&gt;Agent loop&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;agent.py:105&lt;/span&gt;" tooltip="Runs each tool call the model asks for and returns the result in the next message.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="330" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n1" label="&lt;b&gt;System prompt&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;agent.py:18&lt;/span&gt;" tooltip="Tells the model how to explore and the rules every box must follow.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="40" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n2" label="&lt;b&gt;Converse call&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;model.py:31&lt;/span&gt;" tooltip="One request to the model with the conversation so far and the tool list.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="620" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n3" label="&lt;b&gt;Tool dispatch&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;tools.py:71&lt;/span&gt;" tooltip="Picks list_dir, read_file or grep and cuts long output down to 12,000 characters.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="620" y="250" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n4" label="&lt;b&gt;Path guard&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;tools.py:88&lt;/span&gt;" tooltip="Refuses any path that leads outside the repository.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="910" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n5" label="&lt;b&gt;Read file&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;tools.py:141&lt;/span&gt;" tooltip="Returns up to 300 numbered lines of a file.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="1200" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n6" label="&lt;b&gt;Search code&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;tools.py:160&lt;/span&gt;" tooltip="Finds lines matching a pattern and returns them as path:line: text.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="1200" y="250" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="e0" value="guides" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n1" target="n0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="asks next step" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n0" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="runs tool call" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n0" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="checks path" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="then reads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="then searches" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n4" target="n6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;span style=&quot;color:#6c8ebf;&quot;&gt;&amp;#9632;&lt;/span&gt; Logic &amp;nbsp; &lt;span style=&quot;color:#d6b656;&quot;&gt;&amp;#9632;&lt;/span&gt; Storage &amp;nbsp; &lt;span style=&quot;color:#b85450;&quot;&gt;&amp;#9632;&lt;/span&gt; Outside system &amp;nbsp; &lt;span style=&quot;color:#9673a6;&quot;&gt;&amp;#9632;&lt;/span&gt; Config" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="350" width="900" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="stage-3" name="3. Check the diagram">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" math="0" shadow="0" pageWidth="1150" pageHeight="600">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="3. Check the diagram" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="900" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="summary" value="When the model submits a diagram, every box is checked against its file and line. Failures go back to the model, for up to 3 attempts." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="58" width="900" height="44" as="geometry" />
+        </mxCell>
+        <UserObject id="back" label="Back to overview" link="data:page/id,overview">
+          <mxCell style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fontColor=#6c8ebf;" vertex="1" parent="1">
+            <mxGeometry x="40" y="104" width="160" height="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n0" label="&lt;b&gt;Submit tool&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;agent.py:70&lt;/span&gt;" tooltip="Schema the model fills in to hand over the finished diagram.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="40" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n1" label="&lt;b&gt;Check diagram&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;verify.py:22&lt;/span&gt;" tooltip="Keeps the parts that pass and writes one error message per dropped part.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="330" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n2" label="&lt;b&gt;Check one box&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;verify.py:103&lt;/span&gt;" tooltip="Checks the box's fields, then checks its code reference.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="620" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n3" label="&lt;b&gt;Match code line&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;verify.py:49&lt;/span&gt;" tooltip="Confirms the cited text is within 3 lines of the cited line and moves the line to the exact match.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="910" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n4" label="&lt;b&gt;Check arrows&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;verify.py:144&lt;/span&gt;" tooltip="Keeps only arrows whose two ends both passed.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="620" y="250" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="e0" value="diagram JSON" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n0" target="n1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="each box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="file and line" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="each arrow" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n1" target="n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;span style=&quot;color:#6c8ebf;&quot;&gt;&amp;#9632;&lt;/span&gt; Logic &amp;nbsp; &lt;span style=&quot;color:#9673a6;&quot;&gt;&amp;#9632;&lt;/span&gt; Config" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="350" width="900" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="stage-4" name="4. Write the outputs">
+    <mxGraphModel grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" math="0" shadow="0" pageWidth="980" pageHeight="600">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="4. Write the outputs" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="900" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="summary" value="Our code turns the checked diagram into a draw.io file and a Markdown walkthrough. The model never writes XML or links." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="40" y="58" width="900" height="44" as="geometry" />
+        </mxCell>
+        <UserObject id="back" label="Back to overview" link="data:page/id,overview">
+          <mxCell style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;fontColor=#6c8ebf;" vertex="1" parent="1">
+            <mxGeometry x="40" y="104" width="160" height="20" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n0" label="&lt;b&gt;Write views&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;__main__.py:133&lt;/span&gt;" tooltip="Writes diagram.drawio and walkthrough.md for a checked diagram.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="40" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n1" label="&lt;b&gt;Code links&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;links.py:24&lt;/span&gt;" tooltip="Builds each box's link from a URL template, using GitHub when the origin remote is on GitHub.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="330" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n2" label="&lt;b&gt;draw.io writer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;drawio.py:29&lt;/span&gt;" tooltip="Writes an overview page plus one page per stage.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="330" y="250" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n3" label="&lt;b&gt;Box layout&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;drawio.py:141&lt;/span&gt;" tooltip="Places each box one column right of the box that points to it.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="620" y="140" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n4" label="&lt;b&gt;Walkthrough writer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;walkthrough.py:17&lt;/span&gt;" tooltip="Writes the same stages as Markdown tables with code links.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="330" y="360" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <UserObject id="n5" label="&lt;b&gt;Output files&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:10px;color:#555555;&quot;&gt;__main__.py:133&lt;/span&gt;" tooltip="diagram.drawio and walkthrough.md in the output folder.">
+          <mxCell style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" vertex="1" parent="1">
+            <mxGeometry x="620" y="250" width="200" height="70" as="geometry" />
+          </mxCell>
+        </UserObject>
+        <mxCell id="e0" value="builds links" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n0" target="n1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="draws pages" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n0" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="lays out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="writes text" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n0" target="n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="saves" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n2" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="saves" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;fontSize=11;" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;span style=&quot;color:#6c8ebf;&quot;&gt;&amp;#9632;&lt;/span&gt; Logic &amp;nbsp; &lt;span style=&quot;color:#d6b656;&quot;&gt;&amp;#9632;&lt;/span&gt; Storage" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="900" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
