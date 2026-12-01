@@ -210,7 +210,7 @@ def _read_text_lines(full: Path, shown: str) -> list[str]:
     if b"\0" in data[:8192]:
         raise ToolError(f"not a text file: {shown}")
     # Split on "\n" only, as editors and GitHub do. str.splitlines() also breaks on form feeds,
-    # " " and other characters, which would shift every later line number.
+    # Unicode line separators and other characters, which would shift every later line number.
     lines = data.decode("utf-8", errors="replace").split("\n")
     if lines[-1] == "":
         lines.pop()  # a final newline ends the last line; it does not start a new one
