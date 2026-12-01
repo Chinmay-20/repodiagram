@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repodiagram"
+version = "1.1.0"
+description = "An AI agent that maps a repository's code flow into a clickable draw.io diagram, with every box checked against the source."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["boto3>=1.34"]
+
+[project.scripts]
+repodiagram = "repodiagram.__main__:main"
+
+[tool.setuptools]
+packages = ["repodiagram"]
+package-dir = {"repodiagram" = "src"}

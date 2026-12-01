@@ -107,7 +107,8 @@ def run(model: Model, tools: RepoTools, focus: str, max_turns: int = 30, max_sub
     """Loop until a diagram passes verification, submit attempts run out or turns run out."""
     log = trace or (lambda event: None)
     stats = {"turns": 0, "tool_calls": 0, "submits": 0, "input_tokens": 0, "output_tokens": 0,
-             "proposed_nodes": 0, "verified_nodes": 0, "seconds": 0.0}
+             "proposed_nodes": 0, "verified_nodes": 0, "seconds": 0.0,
+             "attempts": []}  # one entry per submission: proposed and verified boxes, error count
     started = time.monotonic()
     specs = TOOL_SPECS + [SUBMIT_SPEC]
     messages = [{"role": "user", "content": [{"text": _first_prompt(tools.root.name, focus, max_turns)}]}]
@@ -149,6 +150,8 @@ def run(model: Model, tools: RepoTools, focus: str, max_turns: int = 30, max_sub
                 raw = use.get("input")
                 stats["proposed_nodes"] = _count_nodes(raw)
                 diagram, errors = verify.check(raw, tools)
+                stats["attempts"].append({"proposed": stats["proposed_nodes"],
+                                          "verified": _verified(diagram) if diagram else 0, "errors": len(errors)})
                 log({"turn": turn, "event": "submit", "attempt": stats["submits"],
                      "proposed_nodes": stats["proposed_nodes"], "errors": errors})
                 if diagram is not None and not errors:
