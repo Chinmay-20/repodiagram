@@ -35,6 +35,18 @@ class CliTest(unittest.TestCase):
                 self.assertEqual(main(["eval", str(diagram_file), "--expected", str(key)]), 0)
             self.assertIn("recall: 1/1", printed.getvalue())
 
+    def test_run_writes_every_output(self):
+        from tests.test_suite import ScriptedModel
+
+        with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()) as printed, \
+                mock.patch("repodiagram.__main__._model", return_value=ScriptedModel([[sample_diagram()]])):
+            self.assertEqual(main(["run", str(SHOP), "--out", tmp]), 0)
+            names = sorted(path.name for path in Path(tmp).iterdir())
+            stats = json.loads(Path(tmp, "stats.json").read_text())
+        self.assertEqual(names, ["diagram.drawio", "diagram.json", "stats.json", "trace.jsonl", "walkthrough.md"])
+        self.assertEqual(stats["attempts"], [{"proposed": 5, "verified": 5, "errors": 0}])
+        self.assertIn("5 boxes in 2 stages", printed.getvalue())
+
     def test_run_needs_a_model_id(self):
         with mock.patch.dict(os.environ), redirect_stderr(io.StringIO()):
             os.environ.pop("REPODIAGRAM_MODEL", None)
