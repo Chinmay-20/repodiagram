@@ -1,0 +1,17 @@
+{
+  "name": "requests",
+  "question": "What happens when you call requests.get(url), from the public function to the HTTP connection and back to a Response?",
+  "repo": {"url": "https://github.com/psf/requests", "commit": "3c7baaa05ab4aa49cc819ce3a819d260de19c157"},
+  "notes": "Medium-sized, well-known library. Answer key checked against the pinned commit on 2026-12-01.",
+  "components": [
+    {"name": "Public get function", "file": "src/requests/api.py", "symbol": "def get("},
+    {"name": "Module-level request", "file": "src/requests/api.py", "symbol": "def request("},
+    {"name": "Session.request", "file": "src/requests/sessions.py", "symbol": "def request("},
+    {"name": "Session.prepare_request", "file": "src/requests/sessions.py", "symbol": "def prepare_request"},
+    {"name": "Prepare the request", "file": "src/requests/models.py", "symbol": "def prepare("},
+    {"name": "Session.send", "file": "src/requests/sessions.py", "symbol": "def send"},
+    {"name": "HTTPAdapter.send", "file": "src/requests/adapters.py", "symbol": "def send"},
+    {"name": "Connection pool with TLS", "file": "src/requests/adapters.py", "symbol": "def get_connection_with_tls_context"},
+    {"name": "Build the Response", "file": "src/requests/adapters.py", "symbol": "def build_response"}
+  ]
+}

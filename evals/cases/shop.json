@@ -1,0 +1,12 @@
+{
+  "name": "shop",
+  "question": "How is an order placed, from the command line to the saved file?",
+  "repo": {"path": "../../tests/fixtures/shop"},
+  "notes": "Tiny sample repository from the tests. A smoke test: a working agent should find all four parts.",
+  "components": [
+    {"name": "CLI entry point", "file": "shop/cli.py", "symbol": "def main"},
+    {"name": "Place order", "file": "shop/orders.py", "symbol": "def place_order"},
+    {"name": "Price lookup", "file": "shop/pricing.py", "symbol": "def price_for"},
+    {"name": "Order storage", "file": "shop/storage.py", "symbol": "def save"}
+  ]
+}
