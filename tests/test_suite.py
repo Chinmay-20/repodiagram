@@ -4,7 +4,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
@@ -159,6 +159,17 @@ class SuiteTest(unittest.TestCase):
         subprocess.run(["git", "-C", str(root), "checkout", "-q", second], check=True)
         with self.assertRaisesRegex(ValueError, "pinned to"):
             suite.checkout(pinned, self.tmp / "repos")
+
+    def test_cli_reports_when_every_run_fails(self):
+        self.write_case(case())
+        printed, errors = io.StringIO(), io.StringIO()
+        with redirect_stdout(printed), redirect_stderr(errors), \
+                mock.patch("repodiagram.__main__._model", return_value=CrashingModel()):
+            code = main(["eval-suite", str(self.tmp / "cases"), "--runs", "2", "--out", str(self.tmp / "out")])
+        self.assertEqual(code, 1)
+        self.assertIn("shop run 1/2: RuntimeError: throttled", printed.getvalue())
+        self.assertIn("first-try pass n/a", printed.getvalue())
+        self.assertIn("every run failed", errors.getvalue())
 
     def test_cli_needs_a_model_id(self):
         self.write_case(case())

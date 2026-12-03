@@ -148,8 +148,16 @@ def _eval_suite(args: argparse.Namespace) -> int:
                               model_name=args.model or os.environ.get(MODEL_ENV, ""), prices=prices,
                               max_turns=args.max_turns, max_submits=args.max_submits, progress=print)
     overall = summary["overall"]
-    print(f"\nrecall {overall['recall']['mean']:.0%}, first-try pass {overall['first_try_pass']['mean']:.0%}, "
-          f"success {overall['success']['mean']:.0%} over {overall['runs']} runs. Report: {out / 'report.md'}")
+
+    def percent(metric: str) -> str:  # a metric is None when no run produced it, e.g. every run crashed
+        mean = overall[metric]["mean"]
+        return "n/a" if mean is None else f"{mean:.0%}"
+
+    print(f"\nrecall {percent('recall')}, first-try pass {percent('first_try_pass')}, "
+          f"success {percent('success')} over {overall['runs']} runs. Report: {out / 'report.md'}")
+    if overall["errors"] == overall["runs"]:
+        print("every run failed; see the errors above or in the report", file=sys.stderr)
+        return 1
     return 0
 
 
