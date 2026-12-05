@@ -56,7 +56,22 @@ Test cases so far:
 | `shop` | tiny sample in `tests/fixtures/shop` | How is an order placed? |
 | `requests` | [psf/requests](https://github.com/psf/requests), pinned commit | What happens when you call `requests.get(url)`? |
 
-Results: not run yet.
+### Results
+
+Claude Sonnet 4.6 on Amazon Bedrock, 3 runs per case, 2026-12-04:
+
+| Case | Recall | First-try pass | Grounding (first try) | Turns | Cost per run |
+| --- | --- | --- | --- | --- | --- |
+| `requests` | 96% ± 6% | 67% | 100% | 14.3 | $1.01 |
+| `shop` | 100% | 100% | 100% | 3.7 | $0.06 |
+| **Overall** | **98%** | **83%** | **100%** | 9.0 | $0.54 |
+
+- Every run produced a verified diagram (6 of 6).
+- Every box in every first submission cited a real file, line and symbol. The one run that needed a second
+  attempt failed a different check and was fixed through the feedback loop.
+- The only miss: the request preparation step (`def prepare(` in `models.py`), left out in 1 of 3 `requests` runs.
+- Small sample: 2 repositories and 6 runs. Costs use illustrative us-east-2 prices of $3.30 / $16.50 per million
+  input / output tokens.
 
 ## Tests
 
