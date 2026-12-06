@@ -18,6 +18,37 @@ against the code before it is drawn.
 The architecture diagram in [`docs/architcture/diagram.drawio`](docs/architcture/diagram.drawio) was made
 this way. Open it at [app.diagrams.net](https://app.diagrams.net).
 
+## Example: what happens when you call `requests.get(url)`?
+
+Real output from one evaluation run on [psf/requests](https://github.com/psf/requests), with no edits. The agent took
+15 turns and produced 5 stages and 20 boxes. Every box passed verification and links to the
+exact line it describes.
+
+**Stages the agent found:**
+
+1. **Public API Entry:** `requests.get()` delegates to `requests.request()`, which opens a temporary `Session`.
+2. **Building the Request:** `Session.request()` creates a `Request` and prepares it into a wire-ready `PreparedRequest`.
+3. **Dispatching via `Session.send()`:** picks the transport adapter for the URL, sends, then stores cookies.
+4. **HTTPAdapter sends over urllib3:** gets a connection pool, verifies TLS, and calls `urlopen()`.
+5. **Building and returning the Response:** wraps the raw urllib3 response in a `Response` object.
+
+**One stage in detail** (stage 4, as the agent wrote it):
+
+| Box | What it does | Code |
+| --- | --- | --- |
+| HTTPAdapter.send() | Obtains a connection pool, verifies the cert path, resolves the URL, sets timeouts, calls urlopen, and maps urllib3 exceptions to requests exceptions. | [adapters.py:634](https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/src/requests/adapters.py#L634) |
+| get_connection_with_tls_context() | Builds TLS/SSL parameters and retrieves the correct urllib3 HTTPConnectionPool from the PoolManager for the target host. | [adapters.py:455](https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/src/requests/adapters.py#L455) |
+| cert_verify() | Sets cert_reqs, ca_certs, cert_file, and key_file on the connection object according to the verify and cert arguments. | [adapters.py:307](https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/src/requests/adapters.py#L307) |
+| urllib3 PoolManager | urllib3's connection-pool manager that reuses TCP connections across requests to the same host. | [adapters.py:262](https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/src/requests/adapters.py#L262) |
+| conn.urlopen() | urllib3 opens (or reuses) a socket, performs TLS handshake if needed, writes the HTTP request bytes, and returns a raw response object. | [adapters.py:696](https://github.com/psf/requests/blob/3c7baaa05ab4aa49cc819ce3a819d260de19c157/src/requests/adapters.py#L696) |
+
+**See the full output:**
+
+- [Walkthrough](examples/requests/walkthrough.md): all 5 stages as tables, readable here on GitHub
+- [Open the diagram in draw.io](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2FChinmay-20%2Frepodiagram%2Fmain%2Fexamples%2Frequests%2Fdiagram.drawio): an overview page plus one clickable page per stage
+- [diagram.json](examples/requests/diagram.json): the verified diagram as structured data
+- A smaller example on the sample repository: [walkthrough](examples/shop/walkthrough.md)
+
 ## Quick start
 
 Needs Python 3.10+ and access to a model on Amazon Bedrock.
@@ -72,6 +103,7 @@ Claude Sonnet 4.6 on Amazon Bedrock, 3 runs per case, 2026-12-04:
 - The only miss: the request preparation step (`def prepare(` in `models.py`), left out in 1 of 3 `requests` runs.
 - Small sample: 2 repositories and 6 runs. Costs use illustrative us-east-2 prices of $3.30 / $16.50 per million
   input / output tokens.
+- Full report: [`examples/eval-report.md`](examples/eval-report.md).
 
 ## Tests
 
