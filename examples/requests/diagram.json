@@ -1,0 +1,316 @@
+{
+  "title": "requests.get() \u2014 End-to-End Flow",
+  "summary": "The `requests` library is a Python HTTP client that wraps the low-level `urllib3` library behind a friendly, human-readable API. This diagram traces a single call to `requests.get(url)` from the public function, through session and request preparation, down to the urllib3 TCP connection, and back up to the caller as a `Response` object.",
+  "stages": [
+    {
+      "id": "stage1",
+      "title": "Public API Entry",
+      "summary": "The user calls requests.get(). This thin wrapper immediately delegates to the lower-level requests.request() function, which creates a temporary Session and calls session.request().",
+      "nodes": [
+        {
+          "id": "api_get",
+          "label": "requests.get()",
+          "kind": "entrypoint",
+          "file": "src/requests/api.py",
+          "line": 74,
+          "symbol": "def get(",
+          "description": "Public entry point; accepts a URL and optional keyword arguments and forwards them to the internal request() function."
+        },
+        {
+          "id": "api_request",
+          "label": "api.request()",
+          "kind": "logic",
+          "file": "src/requests/api.py",
+          "line": 24,
+          "symbol": "def request(",
+          "description": "Opens a one-shot Session via a context manager, then calls session.request() so the socket is closed automatically when done."
+        },
+        {
+          "id": "session_class",
+          "label": "Session created",
+          "kind": "logic",
+          "file": "src/requests/sessions.py",
+          "line": 442,
+          "symbol": "def __init__(self) -> None:",
+          "description": "Initialises default headers, cookies, proxies, verify settings, and mounts the HTTPAdapter for http:// and https://."
+        }
+      ],
+      "edges": [
+        {
+          "from": "api_get",
+          "to": "api_request",
+          "label": "calls"
+        },
+        {
+          "from": "api_request",
+          "to": "session_class",
+          "label": "creates via `with`"
+        }
+      ]
+    },
+    {
+      "id": "stage2",
+      "title": "Building the Request",
+      "summary": "Session.request() wraps user inputs in a Request object and then calls prepare_request() to produce the wire-ready PreparedRequest \u2014 encoding the URL, headers, body, auth, and cookies.",
+      "nodes": [
+        {
+          "id": "session_request",
+          "label": "Session.request()",
+          "kind": "logic",
+          "file": "src/requests/sessions.py",
+          "line": 557,
+          "symbol": "def request(",
+          "description": "Accepts all HTTP parameters, constructs a Request, prepares it into a PreparedRequest, merges environment settings, then calls send()."
+        },
+        {
+          "id": "request_obj",
+          "label": "Request object",
+          "kind": "logic",
+          "file": "src/requests/models.py",
+          "line": 284,
+          "symbol": "class Request(RequestHooksMixin):",
+          "description": "A simple data-holder for method, URL, headers, body, auth, cookies, and hooks before any encoding is applied."
+        },
+        {
+          "id": "prepare_request",
+          "label": "Session.prepare_request()",
+          "kind": "logic",
+          "file": "src/requests/sessions.py",
+          "line": 511,
+          "symbol": "def prepare_request(self, request: Request) -> PreparedRequest:",
+          "description": "Merges per-request values with session-level defaults for headers, cookies, and auth, then calls PreparedRequest.prepare()."
+        },
+        {
+          "id": "prepared_request",
+          "label": "PreparedRequest.prepare()",
+          "kind": "logic",
+          "file": "src/requests/models.py",
+          "line": 424,
+          "symbol": "def prepare(",
+          "description": "Encodes the URL, normalises the HTTP method, serialises the body, sets auth headers, and attaches cookies ready to send over the wire."
+        },
+        {
+          "id": "merge_env",
+          "label": "merge_environment_settings()",
+          "kind": "config",
+          "file": "src/requests/sessions.py",
+          "line": 831,
+          "symbol": "def merge_environment_settings(",
+          "description": "Checks REQUESTS_CA_BUNDLE and CURL_CA_BUNDLE environment variables and merges proxy, verify, stream, and cert settings."
+        }
+      ],
+      "edges": [
+        {
+          "from": "session_request",
+          "to": "request_obj",
+          "label": "creates"
+        },
+        {
+          "from": "session_request",
+          "to": "prepare_request",
+          "label": "calls"
+        },
+        {
+          "from": "prepare_request",
+          "to": "prepared_request",
+          "label": "calls prepare()"
+        },
+        {
+          "from": "session_request",
+          "to": "merge_env",
+          "label": "calls"
+        }
+      ]
+    },
+    {
+      "id": "stage3",
+      "title": "Dispatching via Session.send()",
+      "summary": "Session.send() selects the right transport adapter for the URL scheme, times the round trip, fires it via adapter.send(), then extracts cookies from the raw response.",
+      "nodes": [
+        {
+          "id": "session_send",
+          "label": "Session.send()",
+          "kind": "logic",
+          "file": "src/requests/sessions.py",
+          "line": 752,
+          "symbol": "def send(self, request: PreparedRequest, **kwargs: Any) -> Response:",
+          "description": "Resolves proxies, picks the adapter, records start time, calls adapter.send(), then handles redirect chains and cookies."
+        },
+        {
+          "id": "get_adapter",
+          "label": "Session.get_adapter()",
+          "kind": "logic",
+          "file": "src/requests/sessions.py",
+          "line": 870,
+          "symbol": "def get_adapter(self, url: str) -> BaseAdapter:",
+          "description": "Walks the ordered prefix map (e.g. 'https://', 'http://') and returns the first matching HTTPAdapter."
+        },
+        {
+          "id": "dispatch_hook",
+          "label": "dispatch_hook()",
+          "kind": "logic",
+          "file": "src/requests/hooks.py",
+          "line": 32,
+          "symbol": "def dispatch_hook(",
+          "description": "Calls every callable registered under the 'response' hook key, allowing user code to inspect or modify the response."
+        },
+        {
+          "id": "extract_cookies",
+          "label": "extract_cookies_to_jar()",
+          "kind": "storage",
+          "file": "src/requests/sessions.py",
+          "line": 799,
+          "symbol": "extract_cookies_to_jar(self.cookies, request, r.raw)",
+          "description": "Reads Set-Cookie headers from the raw urllib3 response and stores them in the session's persistent cookie jar."
+        }
+      ],
+      "edges": [
+        {
+          "from": "session_send",
+          "to": "get_adapter",
+          "label": "calls"
+        },
+        {
+          "from": "session_send",
+          "to": "dispatch_hook",
+          "label": "fires after response"
+        },
+        {
+          "from": "session_send",
+          "to": "extract_cookies",
+          "label": "persists cookies"
+        }
+      ]
+    },
+    {
+      "id": "stage4",
+      "title": "HTTPAdapter Sends over urllib3",
+      "summary": "HTTPAdapter.send() resolves the connection pool, verifies TLS certificates, then calls conn.urlopen() on urllib3 \u2014 the actual TCP/TLS socket write happens inside urllib3.",
+      "nodes": [
+        {
+          "id": "adapter_send",
+          "label": "HTTPAdapter.send()",
+          "kind": "logic",
+          "file": "src/requests/adapters.py",
+          "line": 634,
+          "symbol": "def send(",
+          "description": "Obtains a connection pool, verifies the cert path, resolves the URL, sets timeouts, calls urlopen, and maps urllib3 exceptions to requests exceptions."
+        },
+        {
+          "id": "get_conn_tls",
+          "label": "get_connection_with_tls_context()",
+          "kind": "logic",
+          "file": "src/requests/adapters.py",
+          "line": 455,
+          "symbol": "def get_connection_with_tls_context(",
+          "description": "Builds TLS/SSL parameters and retrieves the correct urllib3 HTTPConnectionPool from the PoolManager for the target host."
+        },
+        {
+          "id": "cert_verify",
+          "label": "cert_verify()",
+          "kind": "logic",
+          "file": "src/requests/adapters.py",
+          "line": 307,
+          "symbol": "def cert_verify(",
+          "description": "Sets cert_reqs, ca_certs, cert_file, and key_file on the connection object according to the verify and cert arguments."
+        },
+        {
+          "id": "pool_manager",
+          "label": "urllib3 PoolManager",
+          "kind": "external",
+          "file": "src/requests/adapters.py",
+          "line": 262,
+          "symbol": "self.poolmanager = PoolManager(",
+          "description": "urllib3's connection-pool manager that reuses TCP connections across requests to the same host."
+        },
+        {
+          "id": "urlopen",
+          "label": "conn.urlopen()",
+          "kind": "external",
+          "file": "src/requests/adapters.py",
+          "line": 696,
+          "symbol": "resp = conn.urlopen(",
+          "description": "urllib3 opens (or reuses) a socket, performs TLS handshake if needed, writes the HTTP request bytes, and returns a raw response object."
+        }
+      ],
+      "edges": [
+        {
+          "from": "adapter_send",
+          "to": "get_conn_tls",
+          "label": "resolves pool"
+        },
+        {
+          "from": "get_conn_tls",
+          "to": "pool_manager",
+          "label": "calls connection_from_host"
+        },
+        {
+          "from": "adapter_send",
+          "to": "cert_verify",
+          "label": "verifies TLS cert"
+        },
+        {
+          "from": "adapter_send",
+          "to": "urlopen",
+          "label": "sends bytes"
+        },
+        {
+          "from": "urlopen",
+          "to": "adapter_send",
+          "label": "returns raw response"
+        }
+      ]
+    },
+    {
+      "id": "stage5",
+      "title": "Building and Returning Response",
+      "summary": "HTTPAdapter.build_response() wraps the urllib3 raw response into a requests Response object. Session.send() then optionally reads and buffers the full body before returning the Response to the caller.",
+      "nodes": [
+        {
+          "id": "build_response",
+          "label": "HTTPAdapter.build_response()",
+          "kind": "logic",
+          "file": "src/requests/adapters.py",
+          "line": 365,
+          "symbol": "def build_response(self, req: PreparedRequest, resp: Any) -> Response:",
+          "description": "Creates a Response, sets status_code, headers, encoding, url, cookies, and stores the urllib3 response as response.raw."
+        },
+        {
+          "id": "response_obj",
+          "label": "Response object",
+          "kind": "logic",
+          "file": "src/requests/models.py",
+          "line": 732,
+          "symbol": "class Response:",
+          "description": "The object returned to the caller, holding status_code, headers, cookies, elapsed time, and the raw response body stream."
+        },
+        {
+          "id": "response_content",
+          "label": "Response.content",
+          "kind": "logic",
+          "file": "src/requests/models.py",
+          "line": 1035,
+          "symbol": "def content(self) -> bytes:",
+          "description": "If stream=False (the default), iterates over the urllib3 body chunks and buffers them all into bytes before returning."
+        }
+      ],
+      "edges": [
+        {
+          "from": "build_response",
+          "to": "response_obj",
+          "label": "populates and returns"
+        },
+        {
+          "from": "response_obj",
+          "to": "response_content",
+          "label": "eagerly reads body"
+        },
+        {
+          "from": "response_content",
+          "to": "response_obj",
+          "label": "stored in _content"
+        }
+      ]
+    }
+  ]
+}

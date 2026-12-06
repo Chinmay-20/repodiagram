@@ -1,0 +1,195 @@
+{
+  "title": "Placing an Order: CLI to Saved File",
+  "summary": "Shop is a tiny command-line order service. This flow traces a single order from the user typing a command, through price calculation and order assembly, to the final record being written into a JSON file on disk.",
+  "stages": [
+    {
+      "id": "stage1",
+      "title": "Command-Line Entry",
+      "summary": "The user runs `python -m shop.cli apple 3`. The main function parses the item name and quantity from the command-line arguments and kicks off the order flow.",
+      "nodes": [
+        {
+          "id": "cli_main",
+          "label": "CLI entry point",
+          "kind": "entrypoint",
+          "file": "shop/cli.py",
+          "line": 6,
+          "symbol": "def main(argv=None):",
+          "description": "Reads the item and quantity from sys.argv, then calls place_order to start processing."
+        },
+        {
+          "id": "cli_args",
+          "label": "Parse argv arguments",
+          "kind": "logic",
+          "file": "shop/cli.py",
+          "line": 8,
+          "symbol": "item, quantity = args[0], int(args[1])",
+          "description": "Extracts the first argument as the item name and converts the second to an integer quantity."
+        }
+      ],
+      "edges": [
+        {
+          "from": "cli_main",
+          "to": "cli_args",
+          "label": "slices sys.argv"
+        }
+      ]
+    },
+    {
+      "id": "stage2",
+      "title": "Order Logic",
+      "summary": "place_order coordinates the two sub-steps: look up the unit price, multiply by quantity to get a total, then hand the assembled order dict to storage.",
+      "nodes": [
+        {
+          "id": "place_order",
+          "label": "Assemble the order",
+          "kind": "logic",
+          "file": "shop/orders.py",
+          "line": 7,
+          "symbol": "def place_order(item, quantity):",
+          "description": "Calls price_for to get the unit price, multiplies by quantity, and builds the order dictionary."
+        },
+        {
+          "id": "cli_call",
+          "label": "CLI calls place_order",
+          "kind": "entrypoint",
+          "file": "shop/cli.py",
+          "line": 9,
+          "symbol": "number = place_order(item, quantity)",
+          "description": "Passes the parsed item and quantity into the order logic layer."
+        }
+      ],
+      "edges": [
+        {
+          "from": "cli_call",
+          "to": "place_order",
+          "label": "calls with item, quantity"
+        }
+      ]
+    },
+    {
+      "id": "stage3",
+      "title": "Price Lookup",
+      "summary": "pricing.py holds a hard-coded price table. price_for looks up the item and returns its unit price so the order total can be calculated.",
+      "nodes": [
+        {
+          "id": "prices_config",
+          "label": "PRICES lookup table",
+          "kind": "config",
+          "file": "shop/pricing.py",
+          "line": 1,
+          "symbol": "PRICES = {\"apple\": 0.5, \"bread\": 2.25, \"milk\": 1.2}",
+          "description": "A dictionary mapping item names to their unit prices; the single source of truth for pricing."
+        },
+        {
+          "id": "price_for",
+          "label": "Look up unit price",
+          "kind": "logic",
+          "file": "shop/pricing.py",
+          "line": 4,
+          "symbol": "def price_for(item):",
+          "description": "Receives an item name and returns its price from the PRICES dictionary."
+        },
+        {
+          "id": "calc_total",
+          "label": "Calculate order total",
+          "kind": "logic",
+          "file": "shop/orders.py",
+          "line": 8,
+          "symbol": "total = price_for(item) * quantity",
+          "description": "Multiplies the unit price by quantity to produce the order total."
+        }
+      ],
+      "edges": [
+        {
+          "from": "prices_config",
+          "to": "price_for",
+          "label": "read by"
+        },
+        {
+          "from": "price_for",
+          "to": "calc_total",
+          "label": "returns unit price"
+        }
+      ]
+    },
+    {
+      "id": "stage4",
+      "title": "Saving the Order",
+      "summary": "The save function reads the existing orders.json file if it exists, appends the new order dict, and writes the updated list back to disk as indented JSON.",
+      "nodes": [
+        {
+          "id": "save_call",
+          "label": "Call save with order",
+          "kind": "logic",
+          "file": "shop/orders.py",
+          "line": 9,
+          "symbol": "return save({\"item\": item, \"quantity\": quantity, \"total\": total})",
+          "description": "Passes the completed order dictionary to the storage layer and returns the new order number."
+        },
+        {
+          "id": "save_fn",
+          "label": "save() persists order",
+          "kind": "logic",
+          "file": "shop/storage.py",
+          "line": 9,
+          "symbol": "def save(order):",
+          "description": "Loads the existing orders list from disk, appends the new order, writes the file back, and returns the new order count as the order number."
+        },
+        {
+          "id": "orders_file",
+          "label": "orders.json on disk",
+          "kind": "storage",
+          "file": "shop/storage.py",
+          "line": 6,
+          "symbol": "ORDERS_FILE = Path(\"orders.json\")",
+          "description": "The JSON file on disk where all orders are stored as a list of objects."
+        },
+        {
+          "id": "read_existing",
+          "label": "Read existing orders",
+          "kind": "logic",
+          "file": "shop/storage.py",
+          "line": 10,
+          "symbol": "orders = json.loads(ORDERS_FILE.read_text()) if ORDERS_FILE.exists() else []",
+          "description": "Reads and parses the existing JSON file into a list, or starts with an empty list if the file does not yet exist."
+        },
+        {
+          "id": "write_back",
+          "label": "Write updated orders",
+          "kind": "storage",
+          "file": "shop/storage.py",
+          "line": 12,
+          "symbol": "ORDERS_FILE.write_text(json.dumps(orders, indent=2))",
+          "description": "Serialises the full updated orders list to indented JSON and overwrites the file on disk."
+        }
+      ],
+      "edges": [
+        {
+          "from": "save_call",
+          "to": "save_fn",
+          "label": "calls with order dict"
+        },
+        {
+          "from": "save_fn",
+          "to": "read_existing",
+          "label": "reads current state"
+        },
+        {
+          "from": "read_existing",
+          "to": "orders_file",
+          "label": "reads from"
+        },
+        {
+          "from": "save_fn",
+          "to": "write_back",
+          "label": "appends then writes"
+        },
+        {
+          "from": "write_back",
+          "to": "orders_file",
+          "label": "overwrites"
+        }
+      ]
+    }
+  ]
+}
